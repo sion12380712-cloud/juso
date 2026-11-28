@@ -10,12 +10,13 @@
 (function(){
 var q='';try{q=new URLSearchParams(location.search).get('q')||'';}catch(e){}
 function send(o){o.t='samAddr';try{(window.parent!==window?window.parent:window.opener).postMessage(o,'*');}catch(e){}}
-var s=document.createElement('script');s.src='https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+var URLS=['https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js','https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'],ui=0;
+var s=document.createElement('script');s.src=URLS[0];
 s.onload=function(){var box=document.getElementById('box');box.innerHTML='';
 new daum.Postcode({width:'100%',height:'100%',
 oncomplete:function(d){send({road:d.roadAddress||'',jibun:d.jibunAddress||d.autoJibunAddress||'',addr:d.address||'',bname:d.buildingName||'',zonecode:d.zonecode||'',type:d.userSelectedType||''});}
 }).embed(box,{q:q,autoClose:false});send({ready:1});};
-s.onerror=function(){document.getElementById('msg').textContent='인터넷이 안 돼서 열지 못했어요';send({fail:1});};
+s.onerror=function(){if(++ui<URLS.length){var t=document.createElement('script');t.src=URLS[ui];t.onload=s.onload;t.onerror=s.onerror;s=t;document.head.appendChild(t);return;}document.getElementById('msg').textContent='인터넷이 안 돼서 열지 못했어요';send({fail:1});};
 document.head.appendChild(s);
 })();
 </script></body></html>
